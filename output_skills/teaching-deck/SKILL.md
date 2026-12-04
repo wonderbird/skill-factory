@@ -225,6 +225,11 @@ uses go into `presentation/slides/` as well.
   number the speaker view shows. The prose carries the phrasing,
   introductions and transitions the speaker prepares from, and the audience
   receives it, so stage directions stay out of it.
+- Write every enumeration in text as a list, one item per line: numbered
+  when order matters (steps, sequences), bullets otherwise, not inline in a
+  paragraph, because an item per line can be scanned at a glance. This
+  covers slides, speaker notes and the handout. An enumeration that shows a
+  process or relation on a slide is a diagram instead (see the diagram rule).
 - Every talk and workshop slide carries `data-timing` with its planned seconds
   from the outline, so the speaker view can show the pace.
 - Show processes and relations as a diagram (inline SVG or HTML/CSS boxes)
@@ -259,7 +264,13 @@ Check each item and fix what fails:
   at most 8 words, the last starting "Transition:". Count them with a
   script.
 - `presentation/handout.md` holds one section for every slide, in deck
-  order, numbered as the speaker view shows.
+  order, numbered as the speaker view shows. No handout line holds an
+  inline enumeration; this prints nothing:
+
+  ```bash
+  grep -nE '(^|[^0-9.])\(?1[.)] .*[^0-9.]\(?2[.)] ' presentation/handout.md
+  ```
+
 - The `data-timing` values of the talk slides add up to at most the talk
   duration minus the buffer; those of the workshop slides add up to at most
   the workshop duration.
