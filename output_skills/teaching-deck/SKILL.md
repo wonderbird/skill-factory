@@ -213,7 +213,8 @@ uses go into `presentation/slides/` as well.
 - Every talk and workshop slide carries `data-timing` with its planned seconds
   from the outline, so the speaker view can show the pace.
 - Show processes and relations as a diagram (inline SVG or HTML/CSS boxes)
-  rather than as a bullet list.
+  rather than as a bullet list. Center each diagram horizontally with the
+  template's `diagram` class; text stays left-aligned.
 - Backup material goes into an appendix after the closing slide. Appendix
   slides carry no `data-timing`.
 
@@ -230,7 +231,8 @@ Check each item and fix what fails:
 - No slide overflows the 1280×720 canvas. With a headless browser, take one
   screenshot per slide at a window size of 1280×720, opening
   `index.html#/<h>/<v>` for each slide; otherwise list the dense slides for
-  the user to check.
+  the user to check. Look at the screenshots: element bounds miss an SVG cut
+  at its edge, so no diagram may be cut at its edges.
 - Every slide (every leaf `<section>`, as `Reveal.getSlides()` returns them)
   holds one `<aside class="notes">`.
 - The `data-timing` values of the talk slides add up to at most the talk
