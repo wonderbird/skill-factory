@@ -13,7 +13,12 @@ A teaching talk follows this arc:
 2. **Goals and map** (1 min): the learning goals and the sections ahead.
 3. **Concept blocks**: one block per learning goal. Each block runs concept,
    then a concrete example, then a check: a question to the room, a quick
-   prediction ("what happens if…?") or a show of hands.
+   prediction ("what happens if…?") or a show of hands. Ask only what the
+   audience can answer from the current slide or from common experience
+   within the slide's time. When a point needs knowledge or experience they
+   may lack, show a worked example and explain it instead of asking: an
+   unanswerable question confuses and wastes the time, and the example
+   keeps the point.
 4. **Recap** (1–2 min): one slide that restates each learning goal as a
    takeaway.
 5. **Bridge** (1 min): what the audience does next. With a workshop, the
