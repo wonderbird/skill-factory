@@ -29,8 +29,8 @@ already applies the setup below.
   deep dives the speaker can skip with the right arrow.
 - Speaker notes: `<aside class="notes">…</aside>` inside the slide. The notes
   plugin shows them in the speaker view (`S` key), together with the current
-  and next slide and a timer. Write each paragraph of the notes as
-  `<p>…</p>`: the plugin passes the notes HTML on with normal whitespace, so
+  and next slide and a timer. Structure the notes with HTML elements such
+  as `<ul>`: the plugin passes the notes HTML on with normal whitespace, so
   line breaks in the source collapse into spaces.
 - Pacing: `data-timing="90"` on a `<section>` sets that slide's planned
   seconds. The speaker view then shows whether the speaker is ahead or

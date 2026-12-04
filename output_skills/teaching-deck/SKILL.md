@@ -48,13 +48,15 @@ One presentation per repository. Everything for it lives in
 - `presentation/slides/` holds the deliverable: `index.html`, images, and
   reveal.js when vendored. It holds nothing else, so the user can share or
   host it as it is.
+- `presentation/handout.md` holds the full prose for each slide: the
+  speaker's preparation and the handout for the audience.
 
 ## Existing deck
 
 When `presentation/prep/` or `presentation/slides/` already holds files, the
 skill runs in a later session on the same deck. Read `outline.md`,
-`sources.md` and `index.html` first; they carry everything earlier sessions
-decided. Then serve one of two requests:
+`sources.md`, `handout.md` and `index.html` first; they carry everything
+earlier sessions decided. Then serve one of two requests:
 
 - **Changes or questions.** Answer the questions. Make each change by
   re-entering at the step it touches: new or changed content at step 2 (new
@@ -204,12 +206,20 @@ uses go into `presentation/slides/` as well.
   assertion title), not a topic label.
 - A slide shows all its content at once, in about 30 words. Content that
   needs clicks to unfold is too much for one slide: keep what the audience
-  must see, move the rest into the speaker notes, or split the slide.
-- Every slide has speaker notes: what to say, then the transition to the
-  next slide as the last paragraph, starting "Transition:". Write each
-  paragraph as a `<p>…</p>` and wrap the notes in the HTML at 120 columns,
-  indentation included. Leave the source out: `outline.md` names each
-  slide's source note.
+  must see, move the rest into the handout, or split the slide.
+- Every slide has speaker notes as key points in a `<ul>`: at most 10
+  bullets of at most 8 words, so they fit a maximized speaker view without
+  scrolling. The last bullet is the transition to the next slide, starting
+  "Transition:". Stage directions (for example "Let people answer") live in
+  these bullets. Wrap the notes in the HTML at 120 columns, indentation
+  included. Leave the source out: `outline.md` names each slide's source
+  note. Key points that overrun the limits mean the slide holds too much:
+  split it.
+- Write the full prose for each slide into `presentation/handout.md`: one
+  section per slide in deck order, headed `## <number> <headline>`, with the
+  number the speaker view shows. The prose carries the phrasing,
+  introductions and transitions the speaker prepares from, and the audience
+  receives it, so stage directions stay out of it.
 - Every talk and workshop slide carries `data-timing` with its planned seconds
   from the outline, so the speaker view can show the pace.
 - Show processes and relations as a diagram (inline SVG or HTML/CSS boxes)
@@ -219,7 +229,7 @@ uses go into `presentation/slides/` as well.
   slides carry no `data-timing`.
 
 Done when every slide in the approved outline exists in the deck, in outline
-order.
+order, and `handout.md` holds a section for each.
 
 ### 6. Verify
 
@@ -235,12 +245,16 @@ Check each item and fix what fails:
   shows whole, edges included: the overflow check measures element bounds and
   misses an SVG cut at its edge.
 - Every slide (every leaf `<section>`, as `Reveal.getSlides()` returns them)
-  holds one `<aside class="notes">`.
+  holds one `<aside class="notes">` with a `<ul>` of at most 10 bullets of
+  at most 8 words, the last starting "Transition:". Count them by script
+  when a headless browser is available.
+- `presentation/handout.md` holds one section for every slide, in deck
+  order, numbered as the speaker view shows.
 - The `data-timing` values of the talk slides add up to at most the talk
   duration minus the buffer; those of the workshop slides add up to at most
   the workshop duration.
-- Every factual claim on a slide traces, through the slide's source note in
-  `presentation/prep/outline.md`, to an entry in
+- Every factual claim on a slide or in the handout traces, through the
+  slide's source note in `presentation/prep/outline.md`, to an entry in
   `presentation/prep/sources.md`.
 - `presentation/slides/` holds only files the deck uses.
 - Slides and notes use the deck language and its typography throughout.
