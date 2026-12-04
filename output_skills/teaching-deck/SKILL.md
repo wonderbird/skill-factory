@@ -202,8 +202,9 @@ uses go into `presentation/slides/` as well.
 
 - One message per slide. The title states the message as a sentence (an
   assertion title), not a topic label.
-- Visible text stays short: about 30 words per slide. Detail goes into the
-  speaker notes.
+- A slide shows all its content at once, in about 30 words. Content that
+  needs clicks to unfold is too much for one slide: keep what the audience
+  must see, move the rest into the speaker notes, or split the slide.
 - Every slide has speaker notes: what to say, then the transition to the
   next slide as the last paragraph, starting "Transition:". Write each
   paragraph as a `<p>…</p>` and wrap the notes in the HTML at 120 columns,

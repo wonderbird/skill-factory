@@ -35,19 +35,15 @@ already applies the setup below.
 - Pacing: `data-timing="90"` on a `<section>` sets that slide's planned
   seconds. The speaker view then shows whether the speaker is ahead or
   behind. `defaultTiming` in the config applies to slides without it.
-- Fragments: `class="fragment"` reveals an element on the next key press.
-  Variants: `fade-up`, `highlight-current-blue`, `semi-fade-out`. Use them to
-  pace a reveal the speaker talks through, such as the steps of a diagram.
-- Auto-animate: `data-auto-animate` on two consecutive slides animates
-  elements that share the same `data-id`. It suits a diagram that grows step
-  by step.
-- Layout helpers: `r-stack` (stack elements on top of each other, combined
-  with fragments), `r-fit-text` (scale one line to full width), `r-stretch`
+- Fragments and auto-animate stay unused: a slide shows all its content at
+  once (see the content rule in step 5 of `SKILL.md`).
+- Layout helpers: `r-stack` (stack elements on top of each other),
+  `r-fit-text` (scale one line to full width), `r-stretch`
   (an image fills the remaining height), `r-hstack` and `r-vstack`.
 - Backgrounds: `data-background-color`, `data-background-image`. Use them for
   section title slides, so the audience sees the structure.
-- Code: `<pre><code class="language-python" data-trim data-line-numbers="2|4-5">`
-  highlights the given lines step by step (highlight plugin).
+- Code: `<pre><code class="language-python" data-trim>` highlights the syntax
+  (highlight plugin).
 
 ## Styling
 
