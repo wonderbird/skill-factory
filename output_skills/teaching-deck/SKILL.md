@@ -264,13 +264,27 @@ Check each item and fix what fails:
   at most 8 words, the last starting "Transition:". Count them with a
   script.
 - `presentation/handout.md` holds one section for every slide, in deck
-  order, numbered as the speaker view shows. No handout line holds an
-  inline enumeration; this prints nothing:
+  order, numbered as the speaker view shows. No handout paragraph holds an
+  inline enumeration ("1. … 2. …" or "(1) … (2)", wrapped lines included);
+  this prints nothing:
 
   ```bash
-  grep -nE '(^|[^0-9.])\(?1[.)] .*[^0-9.]\(?2[.)] ' presentation/handout.md
+  awk 'BEGIN { RS = "" }
+  {
+    n = split($0, L, "\n"); c = 0
+    for (i = 1; i <= n; i++) if (L[i] ~ /^ *([0-9]+[.)]|[-*+]) /) c++
+    t = ""
+    for (i = 1; i <= n; i++) {
+      l = L[i]
+      if (c >= 2) sub(/^ *([0-9]+[.)]|[-*+]) /, "", l)
+      t = t " " l
+    }
+    if (t ~ /(^|[^0-9.])\(?1[.)] .*[^0-9.]\(?2[.)] /) print substr(t, 2, 70)
+  }' presentation/handout.md
   ```
 
+  It skips the markers of real Markdown lists (two or more list lines in a
+  paragraph) and ignores years and versions such as "1.2".
 - The `data-timing` values of the talk slides add up to at most the talk
   duration minus the buffer; those of the workshop slides add up to at most
   the workshop duration.
