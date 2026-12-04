@@ -204,8 +204,11 @@ uses go into `presentation/slides/` as well.
   assertion title), not a topic label.
 - Visible text stays short: about 30 words per slide. Detail goes into the
   speaker notes.
-- Every slide has speaker notes: what to say, the transition to the next
-  slide, and the source note.
+- Every slide has speaker notes: what to say, then the transition to the
+  next slide as the last paragraph, starting "Transition:". Write each
+  paragraph as a `<p>…</p>` and wrap the notes in the HTML at 120 columns,
+  indentation included. Leave the source out: `outline.md` names each
+  slide's source note.
 - Every talk and workshop slide carries `data-timing` with its planned seconds
   from the outline, so the speaker view can show the pace.
 - Show processes and relations as a diagram (inline SVG or HTML/CSS boxes)
@@ -232,7 +235,8 @@ Check each item and fix what fails:
 - The `data-timing` values of the talk slides add up to at most the talk
   duration minus the buffer; those of the workshop slides add up to at most
   the workshop duration.
-- Every factual claim on a slide traces to an entry in
+- Every factual claim on a slide traces, through the slide's source note in
+  `presentation/prep/outline.md`, to an entry in
   `presentation/prep/sources.md`.
 - `presentation/slides/` holds only files the deck uses.
 - Slides and notes use the deck language and its typography throughout.
