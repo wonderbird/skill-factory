@@ -49,8 +49,10 @@ already applies the setup below.
 
 - Use one built-in theme (the template uses `white`) and override it with CSS
   custom properties in the `<style>` block: `--r-main-font`,
-  `--r-heading-font`, `--r-main-color`, `--r-heading-color`, `--r-link-color`,
-  `--r-main-font-size`, `--r-heading1-size` and so on.
+  `--r-heading-font`, `--r-main-color`, `--r-heading-color` and
+  `--r-link-color`. Font sizes and weights come from the template's type
+  scale tokens (`--size-title` and the others), which feed the `--r-*` size
+  properties.
 - Keep body text at 28 px or larger on the 1280×720 canvas. Smaller text is
   unreadable in the back row.
 - Ensure a contrast ratio of at least 4.5:1 between text and background.

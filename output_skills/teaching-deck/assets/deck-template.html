@@ -14,11 +14,22 @@
     :root {
       --r-main-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --r-heading-font: var(--r-main-font);
-      --r-main-font-size: 32px;
-      --r-heading1-size: 2.2em;
-      --r-heading2-size: 1.4em;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      /* The type scale: four sizes, two weights. Nothing else sets a font size or weight. */
+      --size-title: 48px;
+      --size-body: 32px;
+      --size-small: 24px;
+      --size-code: 26px;
+      --weight-regular: 400;
+      --weight-bold: 700;
+      --r-main-font-size: var(--size-body);
+      --r-heading1-size: var(--size-title);
+      --r-heading2-size: var(--size-title);
+      --r-heading3-size: var(--size-title);
+      --r-heading4-size: var(--size-title);
       --r-heading-text-transform: none;
-      --r-heading-font-weight: 650;
+      --r-heading-font-weight: var(--weight-bold);
+      --r-code-font: var(--font-mono);
       --r-main-color: #1d232b;
       --r-heading-color: #1d232b;
       --r-link-color: #0b5cad;
@@ -27,10 +38,16 @@
     }
     .reveal .muted { color: var(--muted); }
     .reveal .accent { color: var(--accent); }
-    .reveal .small { font-size: 0.7em; }
+    .reveal { font-weight: var(--weight-regular); }
+    .reveal strong, .reveal b, .reveal th { font-weight: var(--weight-bold); }
+    .reveal small, .reveal .small { font-size: var(--size-small); }
+    .reveal pre, .reveal code { font-family: var(--font-mono); font-size: var(--size-code); }
     .reveal .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; }
     .reveal ul { display: block; }
     .reveal .diagram { display: block; width: fit-content; max-width: 100%; margin: 0 auto; }
+    /* SVG text: give the svg width and height equal to its viewBox, so a unit is a pixel. */
+    .reveal .diagram text { font-family: inherit; font-size: var(--size-body); font-weight: var(--weight-regular); }
+    .reveal .diagram text.small { font-size: var(--size-small); }
   </style>
 </head>
 <body>

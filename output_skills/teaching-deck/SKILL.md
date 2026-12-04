@@ -207,6 +207,11 @@ uses go into `presentation/slides/` as well.
 - A slide shows all its content at once, in about 30 words. Content that
   needs clicks to unfold is too much for one slide: keep what the audience
   must see, move the rest into the handout, or split the slide.
+- Use only the template's type scale: four sizes (title, body, small,
+  code), two weights (regular, bold) and monospace for code and file names,
+  with no inline font styles, because several sizes and styles make slides
+  restless. SVG text uses the body or small size. Add a size only after
+  asking the user.
 - Every slide has speaker notes as key points in a `<ul>`: at most 10
   bullets of at most 8 words, so they fit a maximized speaker view without
   scrolling. The last bullet is the transition to the next slide, starting
@@ -244,6 +249,11 @@ Check each item and fix what fails:
   the user to check. Look at the screenshots and check that every diagram
   shows whole, edges included: the overflow check measures element bounds and
   misses an SVG cut at its edge.
+- Fonts follow the scale. With a headless browser, list the distinct computed
+  font sizes and weights of the text elements in every slide, skipping
+  `<aside class="notes">`, and report each value outside the template's four
+  sizes and two weights; otherwise search `index.html` for `font-size` and
+  `font-weight` values outside the template's tokens.
 - Every slide (every leaf `<section>`, as `Reveal.getSlides()` returns them)
   holds one `<aside class="notes">` with a `<ul>` of at most 10 bullets of
   at most 8 words, the last starting "Transition:". Count them with a
