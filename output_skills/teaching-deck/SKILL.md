@@ -231,8 +231,9 @@ Check each item and fix what fails:
 - No slide overflows the 1280×720 canvas. With a headless browser, take one
   screenshot per slide at a window size of 1280×720, opening
   `index.html#/<h>/<v>` for each slide; otherwise list the dense slides for
-  the user to check. Look at the screenshots: element bounds miss an SVG cut
-  at its edge, so no diagram may be cut at its edges.
+  the user to check. Look at the screenshots and check that every diagram
+  shows whole, edges included: the overflow check measures element bounds and
+  misses an SVG cut at its edge.
 - Every slide (every leaf `<section>`, as `Reveal.getSlides()` returns them)
   holds one `<aside class="notes">`.
 - The `data-timing` values of the talk slides add up to at most the talk
