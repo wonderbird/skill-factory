@@ -246,8 +246,8 @@ Check each item and fix what fails:
   misses an SVG cut at its edge.
 - Every slide (every leaf `<section>`, as `Reveal.getSlides()` returns them)
   holds one `<aside class="notes">` with a `<ul>` of at most 10 bullets of
-  at most 8 words, the last starting "Transition:". Count them by script
-  when a headless browser is available.
+  at most 8 words, the last starting "Transition:". Count them with a
+  script.
 - `presentation/handout.md` holds one section for every slide, in deck
   order, numbered as the speaker view shows.
 - The `data-timing` values of the talk slides add up to at most the talk
