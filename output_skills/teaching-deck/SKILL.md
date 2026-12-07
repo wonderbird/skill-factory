@@ -229,10 +229,13 @@ uses go into `presentation/slides/` as well.
   only when order matters to the audience (steps, sequences), bullets
   otherwise, not inline in a paragraph, because an item per line can be
   scanned at a glance. This covers slides, speaker notes and the handout.
-  Name an item rather than quote its number in a source the audience does
-  not know ("rule 3"), because that number confuses more than it helps. An
-  enumeration that shows a process or relation on a slide is a diagram
-  instead (see the diagram rule).
+  When text refers to an item by number (goal 3, step 2, slide 14), keep the
+  number and add a short name, "goal 3 (run evals)", because a bare number
+  sends speaker and audience looking it up; a number visible on the same
+  slide needs no name. A number the audience does not know, such as a
+  source's "rule 3", gets the name alone, because it confuses more than it
+  helps. An enumeration that shows a process or relation on a slide is a
+  diagram instead (see the diagram rule).
 - Every talk and workshop slide carries `data-timing` with its planned seconds
   from the outline, so the speaker view can show the pace.
 - Show processes and relations as a diagram (inline SVG or HTML/CSS boxes)
