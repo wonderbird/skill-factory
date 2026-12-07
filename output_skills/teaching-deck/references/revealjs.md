@@ -63,9 +63,10 @@ already applies the setup below.
 
 ## Export and presenting
 
-- PDF: open `presentation/slides/index.html?print-pdf` in Chrome or Chromium and print to PDF
-  (margins none, background graphics on). `showNotes: "separate-page"` in the
-  config prints the speaker notes on their own pages.
+- PDF: open `presentation/slides/index.html?print-pdf` in Chrome or Chromium
+  and print to PDF (margins none, background graphics on).
+  `showNotes: "separate-page"` in the config prints the speaker notes on
+  their own pages.
 - Keys: `S` speaker view, `F` fullscreen, `O` or `Esc` overview, `B` black
   screen, `?` help.
 - The speaker view opens a popup window. When the deck is opened as a local
